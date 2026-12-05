@@ -172,9 +172,9 @@
             </p>
         </div>
 
-        <!-- Primary Prominent Download CTA Button -->
+        <!-- Primary Prominent Download CTA Button (Fixed & Linked) -->
         <div class="w-full mb-7">
-           <button id="primaryDownloadBtn" onclick="window.location.href='https://sara777app.net'" class="group relative w-full ..."> bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-4 text-white shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 active:scale-[0.98] transition-all duration-200 cursor-pointer border border-blue-400/20">
+            <a id="primaryDownloadBtn" href="https://sara777app.net/" class="group relative block w-full overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-4 text-white shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 active:scale-[0.98] transition-all duration-200 cursor-pointer border border-blue-400/20">
                 <!-- Shimmer Effect -->
                 <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent group-hover:animate-shimmer"></div>
                 
@@ -193,7 +193,7 @@
                         <i data-lucide="chevron-right" class="w-5 h-5"></i>
                     </div>
                 </div>
-            </button>
+            </a>
         </div>
 
         <!-- Education Feature & Trust Cards -->
@@ -251,12 +251,12 @@
             </div>
         </div>
 
-        <!-- Secondary Full-Width Blue CTA Bar -->
+        <!-- Secondary Full-Width Blue CTA Bar (Linked to https://sara777app.net/) -->
         <div class="w-full">
-            <button onclick="triggerDownload()" class="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer">
+            <a id="secondaryDownloadBtn" href="https://sara777app.net/" class="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer">
                 <span>Download App Now</span>
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
+            </a>
         </div>
 
     </main>
@@ -278,38 +278,6 @@
             </p>
         </div>
     </footer>
-
-    <!-- Simulated Download Progress Modal -->
-    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 transition-opacity">
-        <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl text-center transform transition-all scale-95 opacity-0" id="modalCard">
-            <!-- Icon -->
-            <div id="modalIconContainer" class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                <i id="spinnerIcon" data-lucide="loader-2" class="w-8 h-8 animate-spin"></i>
-                <i id="checkIcon" data-lucide="check-circle-2" class="w-9 h-9 text-emerald-500 hidden"></i>
-            </div>
-
-            <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mb-1">
-                Preparing Download...
-            </h3>
-            <p id="modalSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-5">
-                SARA_365_Edu_v4.2.apk (18.0 MB)
-            </p>
-
-            <!-- Progress Bar -->
-            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
-                <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 to-amber-500 rounded-full transition-all duration-200" style="width: 0%"></div>
-            </div>
-            <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-5">
-                <span id="progressStatus">Initializing...</span>
-                <span id="progressPercent">0%</span>
-            </div>
-
-            <!-- Close / Done Button -->
-            <button id="closeModalBtn" onclick="closeDownloadModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer">
-                Cancel
-            </button>
-        </div>
-    </div>
 
     <!-- View / Copy Source Code Modal -->
     <div id="codeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
@@ -352,80 +320,6 @@
             htmlEl.classList.toggle('dark');
         });
 
-        // Simulated Download Modal Logic
-        let downloadInterval = null;
-        const modal = document.getElementById('downloadModal');
-        const modalCard = document.getElementById('modalCard');
-        const progressBar = document.getElementById('progressBar');
-        const progressPercent = document.getElementById('progressPercent');
-        const progressStatus = document.getElementById('progressStatus');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalSubtitle = document.getElementById('modalSubtitle');
-        const spinnerIcon = document.getElementById('spinnerIcon');
-        const checkIcon = document.getElementById('checkIcon');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-
-        function triggerDownload() {
-            clearInterval(downloadInterval);
-            let progress = 0;
-            progressBar.style.width = '0%';
-            progressPercent.textContent = '0%';
-            progressStatus.textContent = 'Connecting to EdTech server...';
-            modalTitle.textContent = 'Downloading SARA 365';
-            modalSubtitle.textContent = 'SARA_365_Edu_v4.2.apk (18.0 MB)';
-            spinnerIcon.classList.remove('hidden');
-            checkIcon.classList.add('hidden');
-            closeModalBtn.textContent = 'Cancel';
-            closeModalBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer';
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => {
-                modalCard.classList.remove('scale-95', 'opacity-0');
-                modalCard.classList.add('scale-100', 'opacity-100');
-            }, 10);
-
-            downloadInterval = setInterval(() => {
-                progress += Math.floor(Math.random() * 18) + 8;
-                if (progress >= 100) {
-                    progress = 100;
-                    clearInterval(downloadInterval);
-                    
-                    progressBar.style.width = '100%';
-                    progressPercent.textContent = '100%';
-                    progressStatus.textContent = 'Completed!';
-                    modalTitle.textContent = 'Download Ready!';
-                    modalSubtitle.textContent = 'Tap "Install" in your browser downloads to start learning on SARA 365.';
-                    spinnerIcon.classList.add('hidden');
-                    checkIcon.classList.remove('hidden');
-                    closeModalBtn.textContent = 'Done';
-                    closeModalBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-emerald-600/20';
-                } else {
-                    progressBar.style.width = progress + '%';
-                    progressPercent.textContent = progress + '%';
-                    if (progress > 30 && progress < 75) {
-                        progressStatus.textContent = 'Downloading study package...';
-                    } else if (progress >= 75) {
-                        progressStatus.textContent = 'Verifying safe APK signature...';
-                    }
-                }
-            }, 220);
-        }
-
-        function closeDownloadModal() {
-            clearInterval(downloadInterval);
-            modalCard.classList.remove('scale-100', 'opacity-100');
-            modalCard.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }, 150);
-        }
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeDownloadModal();
-        });
-
         // Source Code Viewer & Copy Logic
         const codeModal = document.getElementById('codeModal');
         const sourceCodeArea = document.getElementById('sourceCodeArea');
@@ -445,11 +339,18 @@
         function copyFullSourceCode() {
             sourceCodeArea.select();
             sourceCodeArea.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            copyBtnText.textContent = 'Copied!';
-            setTimeout(() => {
-                copyBtnText.textContent = 'Copy Code';
-            }, 2000);
+            navigator.clipboard.writeText(sourceCodeArea.value).then(() => {
+                copyBtnText.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copy Code';
+                }, 2000);
+            }).catch(() => {
+                document.execCommand('copy');
+                copyBtnText.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copy Code';
+                }, 2000);
+            });
         }
 
         codeModal.addEventListener('click', (e) => {
