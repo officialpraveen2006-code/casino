@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARA 365 App - Education & Exam Prep</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0A0F1E',
+                            950: '#060913',
+                        },
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        }
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 2.5s infinite linear',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 25px rgba(234, 179, 8, 0.25)' },
+                            '50%': { boxShadow: '0 0 45px rgba(234, 179, 8, 0.5)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col justify-between selection:bg-amber-500/30">
+
+    <!-- Top Navigation / Header -->
+    <header class="w-full max-w-lg mx-auto px-5 pt-5 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <!-- Mini Brand Mark -->
+            <div class="w-8 h-8 rounded-lg bg-navy-900 border border-amber-500/40 flex items-center justify-center shadow-sm">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <div>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-extrabold tracking-tight text-slate-900 dark:text-white">SARA 365</span>
+                    <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                </div>
+                <span class="block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Verified EdTech Platform</span>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+            <!-- Quick Code Viewer Button -->
+            <button onclick="openCodeModal()" aria-label="View Source Code" class="px-3 py-2 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-500/50 active:scale-95 transition-all text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="code-2" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>Code</span>
+            </button>
+
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" aria-label="Toggle Dark/Light Theme" class="p-2.5 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 active:scale-95 transition-all text-slate-700 dark:text-amber-400 cursor-pointer">
+                <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container (Mobile-First Centered Card) -->
+    <main class="w-full max-w-lg mx-auto px-5 py-4 flex-1 flex flex-col items-center justify-center">
+        
+        <!-- Custom Glowing Dark-Navy & Gold SVG Emblem with Graduation Cap -->
+        <div class="relative mb-6 animate-float">
+            <!-- Ambient Radial Glow -->
+            <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-amber-500/30 via-blue-500/20 to-amber-300/20 blur-xl"></div>
+            
+            <!-- SVG Logo Container -->
+            <div class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow-2xl animate-pulse-glow">
+                <svg viewBox="0 0 200 200" class="w-full h-full rounded-full bg-[#0B1021]" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Metallic Gold Gradient -->
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF2A6" />
+                            <stop offset="30%" stop-color="#F5B82E" />
+                            <stop offset="70%" stop-color="#D98A14" />
+                            <stop offset="100%" stop-color="#8C5205" />
+                        </linearGradient>
+                        <!-- Inner Ring Bevel Gradient -->
+                        <linearGradient id="ringGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#9A5B08" />
+                            <stop offset="50%" stop-color="#FDE047" />
+                            <stop offset="100%" stop-color="#B45309" />
+                        </linearGradient>
+                        <!-- 3D Drop Shadow -->
+                        <filter id="goldShadow" x="-10%" y="-10%" width="130%" height="130%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.85"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Deep Royal Navy Background Circle -->
+                    <circle cx="100" cy="100" r="98" fill="#0B1021" />
+                    
+                    <!-- Outer Metallic Gold Ring -->
+                    <circle cx="100" cy="100" r="86" fill="none" stroke="url(#ringGrad)" stroke-width="5.5" />
+                    <circle cx="100" cy="100" r="81" fill="none" stroke="#000000" stroke-width="1.5" opacity="0.6" />
+
+                    <!-- Subtle Graduation Cap Accent above the Overline -->
+                    <g transform="translate(100, 39)" filter="url(#goldShadow)">
+                        <polygon points="0,-10 18,-2 0,6 -18,-2" fill="url(#goldGrad)" />
+                        <path d="M-10,2 L-10,8 C-10,11 10,11 10,8 L10,2" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" />
+                        <line x1="16" y1="-2" x2="16" y2="8" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="16" cy="9" r="1.8" fill="url(#goldGrad)" />
+                    </g>
+
+                    <!-- Overline Bar above 'Sara' -->
+                    <rect x="78" y="62" width="73" height="5" rx="2.5" fill="url(#goldGrad)" filter="url(#goldShadow)" />
+
+                    <!-- Main 'Sara' Typography -->
+                    <text x="100" y="109" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="50" letter-spacing="-1.5" fill="url(#goldGrad)" filter="url(#goldShadow)">Sara</text>
+
+                    <!-- Sub '365' Typography -->
+                    <text x="122" y="142" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="30" letter-spacing="0.5" fill="url(#goldGrad)" filter="url(#goldShadow)">365</text>
+
+                    <!-- Subtle Open Book Accent at Bottom Curve -->
+                    <g transform="translate(100, 162)" opacity="0.9">
+                        <path d="M-14,-2 Q-7,-6 0,-2 Q7,-6 14,-2 L14,6 Q7,2 0,6 Q-7,2 -14,6 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linejoin="round" />
+                        <line x1="0" y1="-2" x2="0" y2="6" stroke="url(#goldGrad)" stroke-width="1.5" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- App Title & Subtitle -->
+        <div class="text-center space-y-2 mb-6">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-bold mb-1">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Daily Learning • Live Classes • Mock Tests</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                <span class="bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 bg-clip-text text-transparent">SARA</span>
+                <span class="text-slate-900 dark:text-white"> 365 App</span>
+            </h1>
+
+            <!-- Education Hindi Tagline -->
+            <p class="text-base sm:text-lg font-medium text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto pt-1">
+                भारत का भरोसेमंद एजुकेशन एप्लीकेशन — नीचे दिए गए बटन पर क्लिक करके डाउनलोड करें
+            </p>
+        </div>
+
+        <!-- Primary Prominent Download CTA Button -->
+        <div class="w-full mb-7">
+            <button id="primaryDownloadBtn" onclick="triggerDownload()" class="group relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-4 text-white shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 active:scale-[0.98] transition-all duration-200 cursor-pointer border border-blue-400/20">
+                <!-- Shimmer Effect -->
+                <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent group-hover:animate-shimmer"></div>
+                
+                <div class="relative flex items-center justify-between px-2">
+                    <div class="flex items-center gap-3.5">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm border border-white/20">
+                            <i data-lucide="download" class="w-6 h-6 text-white animate-bounce"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-lg font-extrabold tracking-wide">Download Now</span>
+                            <span class="block text-xs text-blue-100 font-medium">v4.2 • 18 MB • Android / iOS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-blue-700 shadow-md group-hover:translate-x-1 transition-transform">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Education Feature & Trust Cards -->
+        <div class="w-full space-y-3 mb-7">
+            <!-- Feature 1 -->
+            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-amber-400/50 transition-colors">
+                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs sm:text-sm font-bold tracking-wide text-slate-800 dark:text-slate-100">
+                        ⚡ FAST • SECURE • EASY INSTALLATION
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Quick setup on any smartphone</p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-blue-400/50 transition-colors">
+                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <i data-lucide="video" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs sm:text-sm font-bold tracking-wide text-slate-800 dark:text-slate-100">
+                        ⚡ 365 DAYS LIVE & RECORDED CLASSES
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Daily study material, PDF notes & video lectures</p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-emerald-400/50 transition-colors">
+                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs sm:text-sm font-bold tracking-wide text-slate-800 dark:text-slate-100">
+                        ⚡ MOCK TESTS & INSTANT DOUBT SOLVING
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">CBSE, State Boards & Competitive Exams</p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-purple-400/50 transition-colors">
+                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs sm:text-sm font-bold tracking-wide text-slate-800 dark:text-slate-100">
+                        ⚡ 100% HONEST & TRANSPARENT EDUCATION
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Affordable courses with free demo classes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Full-Width Blue CTA Bar -->
+        <div class="w-full">
+            <button onclick="triggerDownload()" class="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer">
+                <span>Download App Now</span>
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Clean Footer with View / Copy Source Code Button -->
+    <footer class="w-full max-w-lg mx-auto px-5 py-5 text-center border-t border-slate-200/70 dark:border-slate-800/70 mt-4 space-y-3">
+        <div class="flex items-center justify-center gap-3">
+            <button onclick="openCodeModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-200/70 dark:bg-navy-900 hover:bg-slate-300/70 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-amber-400 border border-slate-300/60 dark:border-slate-800 transition-colors cursor-pointer">
+                <i data-lucide="code" class="w-3.5 h-3.5"></i>
+                <span>View / Copy Source Code</span>
+            </button>
+        </div>
+        <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                © 2026 <strong class="text-slate-700 dark:text-slate-200">SARA 365 Education App</strong>. All Rights Reserved.
+            </p>
+            <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+                Safe & Verified Student Learning Portal • 24/7 Academic Support
+            </p>
+        </div>
+    </footer>
+
+    <!-- Simulated Download Progress Modal -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 transition-opacity">
+        <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl text-center transform transition-all scale-95 opacity-0" id="modalCard">
+            <!-- Icon -->
+            <div id="modalIconContainer" class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                <i id="spinnerIcon" data-lucide="loader-2" class="w-8 h-8 animate-spin"></i>
+                <i id="checkIcon" data-lucide="check-circle-2" class="w-9 h-9 text-emerald-500 hidden"></i>
+            </div>
+
+            <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mb-1">
+                Preparing Download...
+            </h3>
+            <p id="modalSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                SARA_365_Edu_v4.2.apk (18.0 MB)
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 to-amber-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-5">
+                <span id="progressStatus">Initializing...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <!-- Close / Done Button -->
+            <button id="closeModalBtn" onclick="closeDownloadModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- View / Copy Source Code Modal -->
+    <div id="codeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-2xl rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-code-2" class="w-5 h-5 text-amber-500"></i>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Complete HTML Source Code</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="copyCodeBtn" onclick="copyFullSourceCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copyBtnText">Copy Code</span>
+                    </button>
+                    <button onclick="closeCodeModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-3 flex-1 overflow-hidden rounded-2xl bg-slate-950 border border-slate-800">
+                <textarea id="sourceCodeArea" readonly class="w-full h-72 sm:h-96 p-4 bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2.5 text-center">
+                Save this code as <code class="text-amber-500 font-semibold">index.html</code> and open in any browser.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Theme Switcher Logic (Defaults to Deep Royal Navy & Gold aesthetic)
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        htmlEl.classList.add('dark');
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+        });
+
+        // Simulated Download Modal Logic
+        let downloadInterval = null;
+        const modal = document.getElementById('downloadModal');
+        const modalCard = document.getElementById('modalCard');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressStatus = document.getElementById('progressStatus');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const spinnerIcon = document.getElementById('spinnerIcon');
+        const checkIcon = document.getElementById('checkIcon');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function triggerDownload() {
+            clearInterval(downloadInterval);
+            let progress = 0;
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            progressStatus.textContent = 'Connecting to EdTech server...';
+            modalTitle.textContent = 'Downloading SARA 365';
+            modalSubtitle.textContent = 'SARA_365_Edu_v4.2.apk (18.0 MB)';
+            spinnerIcon.classList.remove('hidden');
+            checkIcon.classList.add('hidden');
+            closeModalBtn.textContent = 'Cancel';
+            closeModalBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalCard.classList.remove('scale-95', 'opacity-0');
+                modalCard.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            downloadInterval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 8;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(downloadInterval);
+                    
+                    progressBar.style.width = '100%';
+                    progressPercent.textContent = '100%';
+                    progressStatus.textContent = 'Completed!';
+                    modalTitle.textContent = 'Download Ready!';
+                    modalSubtitle.textContent = 'Tap "Install" in your browser downloads to start learning on SARA 365.';
+                    spinnerIcon.classList.add('hidden');
+                    checkIcon.classList.remove('hidden');
+                    closeModalBtn.textContent = 'Done';
+                    closeModalBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-emerald-600/20';
+                } else {
+                    progressBar.style.width = progress + '%';
+                    progressPercent.textContent = progress + '%';
+                    if (progress > 30 && progress < 75) {
+                        progressStatus.textContent = 'Downloading study package...';
+                    } else if (progress >= 75) {
+                        progressStatus.textContent = 'Verifying safe APK signature...';
+                    }
+                }
+            }, 220);
+        }
+
+        function closeDownloadModal() {
+            clearInterval(downloadInterval);
+            modalCard.classList.remove('scale-100', 'opacity-100');
+            modalCard.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 150);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDownloadModal();
+        });
+
+        // Source Code Viewer & Copy Logic
+        const codeModal = document.getElementById('codeModal');
+        const sourceCodeArea = document.getElementById('sourceCodeArea');
+        const copyBtnText = document.getElementById('copyBtnText');
+
+        function openCodeModal() {
+            sourceCodeArea.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            codeModal.classList.remove('hidden');
+            codeModal.classList.add('flex');
+        }
+
+        function closeCodeModal() {
+            codeModal.classList.add('hidden');
+            codeModal.classList.remove('flex');
+        }
+
+        function copyFullSourceCode() {
+            sourceCodeArea.select();
+            sourceCodeArea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            copyBtnText.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtnText.textContent = 'Copy Code';
+            }, 2000);
+        }
+
+        codeModal.addEventListener('click', (e) => {
+            if (e.target === codeModal) closeCodeModal();
+        });
+    </script>
+</body>
+</html>
